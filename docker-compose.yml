@@ -1,6 +1,6 @@
 services:
-  ros:
-    image: constraint_to_gazebo_example
+  ros_:
+    image: joint_state_transformer_example
     build:
       context: .
       dockerfile: ./Dockerfile

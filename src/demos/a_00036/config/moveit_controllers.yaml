@@ -5,8 +5,8 @@ moveit_controller_manager: moveit_simple_controller_manager/MoveItSimpleControll
 moveit_simple_controller_manager:
   controller_names:
     - joint_state_transformer
-    - actuated_joint_trajectory_controller # to start the controller in ros2_control
-#    - joint_state_broadcaster
+    - forward_position_controller # to start the controller in ros2_control
+    - joint_state_broadcaster
 
 
 
