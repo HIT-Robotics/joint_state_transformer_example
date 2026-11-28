@@ -29,6 +29,9 @@
     <gazebo>
     <plugin filename="gz_ros2_control-system" name="gz_ros2_control::GazeboSimROS2ControlPlugin">
     <parameters>$(find a_00036)/config/ros2_controllers.yaml</parameters>
+    <ros>
+      <remapping>/joint_states:=/actuated_joint_states</remapping>
+    </ros>
     </plugin>
     </gazebo>
     </xacro:if>

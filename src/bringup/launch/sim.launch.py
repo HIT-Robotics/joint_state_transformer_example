@@ -178,6 +178,8 @@ def launch_setup(context, *args, **kwargs):
         parameters=[{
             'max_iterations': 100,
             'tolerance': 1e-5,
+            'input_joint_states_topic': '/actuated_joint_states',
+            'output_joint_states_topic': '/joint_states',
             'input_action_name': LaunchConfiguration('joint_state_transformer_input_action'),
             'output_action_name': LaunchConfiguration('joint_state_transformer_output_action'),
             'use_sim_time': True
