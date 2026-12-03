@@ -16,3 +16,6 @@
 [submodule "src/constraint_to_gazebo"]
 	path = src/constraint_to_gazebo
 	url = https://github.com/HIT-Robotics/constraint_to_gazebo.git
+[submodule "src/closed_loop_kinematics"]
+	path = src/closed_loop_kinematics
+	url = https://github.com/HIT-Robotics/closed_loop_kinematics.git
