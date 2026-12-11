@@ -25,6 +25,7 @@ The repository includes the following packages:
 - **joint_state_transformer** package: uses the **robot_model** to transform the trajectory and calculate the passive angles
 - **descriptions**: provides the URDF files and meshes for the robots
 - **constraint_to_gazebo**: scripts to close the loops of an URDF using the **robot_model** package and create the gazebo specific elements
+- **closed_loop_kinemtics**: moveit plugin for the kinematics of closed loops to support planning using the defined tip in the kinematics config/srdf and calcualte a trajectory for the actuated joints. Also maintains the constraint equations of the trajectory.
 - **bringup**: Package to close the loops and start gazebo, and the ros packages for the robot using a choosen robot specific MoveIt-Package
 - robot-specific MoveIt packages in the demo folder: provide a simple demonstration with RViz using the demo.launch.py
 
@@ -74,7 +75,6 @@ The repository includes the following packages:
 
 - Add more examples (e.g. the Para-Engineer robots)
 - Test the process with real hardware
-- Use a kinematics plugin to solve kinematics in MoveIt and enable a collision detection (Depending on the pull request to URDFDOM)
 - Add a robot_state_publisher fork to update the joint state directly without the joint_state_transformer (Depending on the pull request to URDFDOM)
 
   
