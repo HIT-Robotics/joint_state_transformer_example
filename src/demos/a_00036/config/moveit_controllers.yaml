@@ -5,10 +5,7 @@ moveit_controller_manager: moveit_simple_controller_manager/MoveItSimpleControll
 moveit_simple_controller_manager:
   controller_names:
     - joint_state_transformer
-    - forward_position_controller # to start the controller in ros2_control
-    - joint_state_broadcaster
-
-
+    - forward_position_controller
 
   joint_state_transformer:
     type: FollowJointTrajectory
@@ -19,4 +16,13 @@ moveit_simple_controller_manager:
       - tool_joint_3
       - tool_joint_4
       - tool_joint_5
+    action_ns: follow_joint_trajectory
+
+  forward_position_controller:
+    type: FollowJointTrajectory
+    joints:
+      - Chain1_1
+      - Chain2_1
+      - Chain3_1
+      - Chain4_1
     action_ns: follow_joint_trajectory
