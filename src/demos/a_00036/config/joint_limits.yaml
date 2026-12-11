@@ -8,6 +8,101 @@ default_acceleration_scaling_factor: 0.1
 # Specific joint properties can be changed with the keys [max_position, min_position, max_velocity, max_acceleration]
 # Joint limits can be turned off with [has_velocity_limits, has_acceleration_limits]
 joint_limits:
+  Chain1_1:
+    has_velocity_limits: true
+    max_velocity: 10.0
+    has_acceleration_limits: true
+    max_acceleration: 20.0
+  Chain2_1:
+    has_velocity_limits: true
+    max_velocity: 10.0
+    has_acceleration_limits: true
+    max_acceleration: 20.0
+  Chain3_1:
+    has_velocity_limits: true
+    max_velocity: 10.0
+    has_acceleration_limits: true
+    max_acceleration: 20.0
+  Chain4_1:
+    has_velocity_limits: true
+    max_velocity: 10.0
+    has_acceleration_limits: true
+    max_acceleration: 20.0
+  Chain1_2_1:
+    has_velocity_limits: true
+    max_velocity: 9999.0
+    has_acceleration_limits: true
+    max_acceleration: 100.0
+  Chain1_3_1:
+    has_velocity_limits: true
+    max_velocity: 9999.0
+    has_acceleration_limits: true
+    max_acceleration: 100.0
+  Chain1_2_2:
+    has_velocity_limits: true
+    max_velocity: 9999.0
+    has_acceleration_limits: true
+    max_acceleration: 100.0
+  Chain1_3_2:
+    has_velocity_limits: true
+    max_velocity: 9999.0
+    has_acceleration_limits: true
+    max_acceleration: 100.0
+  Chain2_2_1:
+    has_velocity_limits: true
+    max_velocity: 9999.0
+    has_acceleration_limits: true
+    max_acceleration: 100.0
+  Chain2_3_1:
+    has_velocity_limits: true
+    max_velocity: 9999.0
+    has_acceleration_limits: true
+    max_acceleration: 100.0
+  Chain2_2_2:
+    has_velocity_limits: true
+    max_velocity: 9999.0
+    has_acceleration_limits: true
+    max_acceleration: 100.0
+  Chain2_3_2:
+    has_velocity_limits: true
+    max_velocity: 9999.0
+    has_acceleration_limits: true
+    max_acceleration: 100.0
+  Chain3_2_1:
+    has_velocity_limits: true
+    max_velocity: 9999.0
+    has_acceleration_limits: true
+    max_acceleration: 100.0
+  Chain3_3_1:
+    has_velocity_limits: true
+    max_velocity: 9999.0
+    has_acceleration_limits: true
+    max_acceleration: 100.0
+  Chain3_2_2:
+    has_velocity_limits: true
+    max_velocity: 9999.0
+    has_acceleration_limits: true
+    max_acceleration: 100.0
+  Chain3_3_2:
+    has_velocity_limits: true
+    max_velocity: 9999.0
+    has_acceleration_limits: true
+    max_acceleration: 100.0
+  Chain4_2:
+    has_velocity_limits: true
+    max_velocity: 9999.0
+    has_acceleration_limits: true
+    max_acceleration: 100.0
+  Chain4_3:
+    has_velocity_limits: true
+    max_velocity: 9999.0
+    has_acceleration_limits: true
+    max_acceleration: 100.0
+  Chain4_4:
+    has_velocity_limits: true
+    max_velocity: 9999.0
+    has_acceleration_limits: true
+    max_acceleration: 100.0
   tool_joint_0:
     has_velocity_limits: true
     max_velocity: 9999.0
