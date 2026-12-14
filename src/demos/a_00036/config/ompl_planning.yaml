@@ -9,3 +9,6 @@ response_adapters:
   - default_planning_response_adapters/AddTimeOptimalParameterization
   - clk/CloseLoopTrajectoryAdapter
   - default_planning_response_adapters/ValidateSolution
+constraint_tolerance: 1.0e-5
+lm_damping: 1.0e-6
+max_lm_iterations: 100
