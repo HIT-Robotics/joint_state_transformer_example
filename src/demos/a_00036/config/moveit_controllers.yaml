@@ -7,17 +7,6 @@ moveit_simple_controller_manager:
     - joint_state_transformer
     - forward_position_controller
 
-  joint_state_transformer:
-    type: FollowJointTrajectory
-    joints:
-      - tool_joint_0
-      - tool_joint_1
-      - tool_joint_2
-      - tool_joint_3
-      - tool_joint_4
-      - tool_joint_5
-    action_ns: follow_joint_trajectory
-
   forward_position_controller:
     type: FollowJointTrajectory
     joints:
