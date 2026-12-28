@@ -26,10 +26,7 @@ from constraint_to_gazebo.close_loop import close_loop
 def createDescriptions(urdf_desc):
     """
     Process the constraint-based URDF:
-    - Removes mock ros2_control hardware tags from MoveIt config (e.g. FakeSystem).
     - Numerically closes loops and shifts joint origins/limits so 0 matches the closed pose.
-    - Injects Gazebo ros2_control and gz_ros2_control tags for the active motor joints.
-    - Injects Gazebo-specific physics (detachable joints, dummy masses, world link).
     """
     logging.info('bringup: load robot model')
     robot_model = RobotModel(urdf_desc)
@@ -69,8 +66,8 @@ def launch_setup(context, *args, **kwargs):
     # Generate altered descriptions
     gazebo_desc, robot_name = createDescriptions(ros_desc)
 
-    # 1. Use MoveItConfigsBuilder to load package configs with the altered URDF injected!
-    logging.info('bringup: create moveit config with updated urdf')
+    # 1. Use MoveItConfigsBuilder to load package configs
+    logging.info('bringup: create moveit config')
     moveit_config = (
         MoveItConfigsBuilder(robot_name, package_name=moveit_config_package)
         .robot_description(file_path=urdf_file,  mappings={"hardware": "gazebo"})
