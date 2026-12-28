@@ -36,11 +36,11 @@ def createDescriptions(urdf_desc):
 
     # close loop for gazebo simulation. IMPORTANT: Since the active joints are controlled via rs2_control, the staate of these must remain the same as in the description
     logging.info('bringup: close kinematic tree structure in description to comply with the constraints')
-    urdf_tree, violations = close_loop(urdf_tree, robot_model)
+    urdf_tree = close_loop(urdf_tree, robot_model)
 
     # gazebo_desc: adds simulation physics elements and detachable joints to close the loop for Gazebo Sim
     logging.info('bringup: add gazebo elements')
-    urdf_tree = addDetachableJoints(urdf_tree, violations)
+    urdf_tree = addDetachableJoints(urdf_tree)
     urdf_tree = addMassesToDummyLinks(urdf_tree)
     gazebo_desc = etree.tostring(urdf_tree, encoding='unicode')
 
