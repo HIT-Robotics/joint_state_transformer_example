@@ -3,9 +3,9 @@
 <package format="3">
   <name>descriptions</name>
   <version>0.0.0</version>
-  <description>TODO: Package description</description>
-  <maintainer email="fabian.finkbeiner@hs-heilbronn.de">robot</maintainer>
-  <license>TODO: License declaration</license>
+  <description>URDF descriptions and meshes for closed-loop example robots.</description>
+  <maintainer email="fabian.finkbeiner@hs-heilbronn.de">fabian.finkbeiner</maintainer>
+  <license>BSD-3-Clause</license>
 
   <test_depend>ament_copyright</test_depend>
   <test_depend>ament_flake8</test_depend>
