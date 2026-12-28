@@ -18,8 +18,8 @@ Additional robots will be added in the future.
 
 The repository includes the following packages:
 
-- **urdfdom_headers** fork: adds the constraints to the URDF
-- **urdfdom** fork: parses the extended URDF with the constraints
+- **urdfdom_headers** fork: adds the constraints to the URDF (see [ros/urdfdom_headers#108](https://github.com/ros/urdfdom_headers/pull/108))
+- **urdfdom** fork: parses the extended URDF with the constraints (see [ros/urdfdom#264](https://github.com/ros/urdfdom/pull/264))
 - **pinocchio**: used for kinematic tree calculations. Requires recompilation due to the custom **urdfdom** fork
 - **robot_model**: solves constraint equations for closed-loop structures
 - **joint_state_transformer** package: uses the **robot_model** to transform the trajectory and calculate the passive angles
