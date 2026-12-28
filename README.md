@@ -5,10 +5,10 @@
 </p>
 
 
-This repository demonstrates the usage of the **constraint_to_gazebo** and the **joint_state_transformer** for constrained robot kinematics. It closes the loops created with **constraint** elements of the URDF.  Each robot is provided as its own package. The robot-specific URDF and meshes are provided in the **descriptions** package.
+This repository demonstrates the usage of the **constraint_to_gazebo** and the **joint_state_transformer** for constrained robot kinematics. It closes the loops created with **constraint** elements of the URDF. Each robot is provided as its own package. The robot-specific URDF and meshes are provided in the **descriptions** package.
 
-The *constraint_to_gazebo* closes the loops in the description and helps to create the gazebo specific elements for simulation.
-The *joint_state_transformer* closes the loops in the ROS Environment during runtime to maintin the closed state of the robot.
+*constraint_to_gazebo* closes the loops in the description and helps to create the Gazebo-specific elements for simulation.
+*joint_state_transformer* closes the loops in the ROS environment during runtime to maintain the closed state of the robot.
 
 The following robots are supported at the moment:
 
@@ -24,9 +24,9 @@ The repository includes the following packages:
 - **robot_model**: solves constraint equations for closed-loop structures
 - **joint_state_transformer** package: uses the **robot_model** to transform the trajectory and calculate the passive angles
 - **descriptions**: provides the URDF files and meshes for the robots
-- **constraint_to_gazebo**: scripts to close the loops of an URDF using the **robot_model** package and create the gazebo specific elements
-- **closed_loop_kinemtics**: moveit plugin for the kinematics of closed loops to support planning using the defined tip in the kinematics config/srdf and calcualte a trajectory for the actuated joints. Also maintains the constraint equations of the trajectory.
-- **bringup**: Package to close the loops and start gazebo, and the ros packages for the robot using a choosen robot specific MoveIt-Package
+- **constraint_to_gazebo**: scripts to close the loops of a URDF using the **robot_model** package and create the Gazebo-specific elements
+- **closed_loop_kinematics**: MoveIt plugin for the kinematics of closed loops to support planning using the defined tip in the kinematics config/SRDF and calculate a trajectory for the actuated joints. Also maintains the constraint equations of the trajectory.
+- **bringup**: package to close the loops and start Gazebo, and the ROS packages for the robot using a chosen robot-specific MoveIt package
 - robot-specific MoveIt packages in the demo folder: provide a simple demonstration with RViz using the demo.launch.py
 
 ## Prerequisites
@@ -75,11 +75,11 @@ The repository includes the following packages:
 
 - Add more examples (e.g. the Para-Engineer robots)
 - Test the process with real hardware
-- Add a robot_state_publisher fork to update the joint state directly without the joint_state_transformer (Depending on the pull request to URDFDOM)
+- Add a robot_state_publisher fork to update the joint state directly without the joint_state_transformer (depending on the pull request to urdfdom)
 
   
 ## Acknowledgement
 
 The repository is developed and maintained by Heilbronn University of Applied Sciences
 
-Supported by Autonox robotics GmbH
+Supported by Autonox Robotics GmbH
