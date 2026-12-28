@@ -84,6 +84,8 @@ RUN mkdir -p /home/robot/ws
 
 WORKDIR /home/robot/ws
 
+COPY --chown=robot:robot colcon.meta /home/robot/ws/colcon.meta
+
 # Interactive shell setup (user-specific is OK here)
 RUN echo "export TERM=xterm-256color" >> ~/.bashrc \
     && echo "source /opt/ros/${ROS_DISTRO}/setup.bash" >> ~/.bashrc \

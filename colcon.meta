@@ -1,0 +1,14 @@
+{
+  "names": {
+    "pinocchio": {
+      "cmake-args": [
+        "-DCMAKE_BUILD_TYPE=Release",
+        "-DBUILD_PYTHON_INTERFACE=ON",
+        "-DGENERATE_PYTHON_STUBS=ON",
+        "-DBUILD_TESTING=OFF",
+        "-DBUILD_EXAMPLES=OFF",
+        "-DCMAKE_CXX_FLAGS=-Wno-psabi"
+      ]
+    }
+  }
+}
