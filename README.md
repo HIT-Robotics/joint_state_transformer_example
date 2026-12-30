@@ -27,7 +27,7 @@ The repository includes the following packages:
 - **constraint_to_gazebo**: scripts to close the loops of a URDF using the **robot_model** package and create the Gazebo-specific elements
 - **closed_loop_kinematics**: MoveIt plugin for the kinematics of closed loops to support planning using the defined tip in the kinematics config/SRDF and calculate a trajectory for the actuated joints. Also maintains the constraint equations of the trajectory.
 - **bringup**: package to close the loops and start Gazebo, and the ROS packages for the robot using a chosen robot-specific MoveIt package
-- robot-specific MoveIt packages in the demo folder: provide a simple demonstration with RViz using the demo.launch.py
+- robot-specific MoveIt packages in `src/demos`: provide a simple demonstration with RViz using the `demo.launch.py`
 
 ## Prerequisites
 
@@ -64,7 +64,7 @@ The repository includes the following packages:
    ros2 launch bringup sim.launch.py moveit_config_package:=<moveit_config_package_name> urdf_file:=<urdf_file_in_config_directory> joint_state_transformer_input_action:=<moveit_output_action> joint_state_transformer_output_action:=<ros2_control_input_action>
    ```
 
-   Example for the included demo robot (the URDF/Xacro is resolved inside the `config` directory of the given MoveIt config package):
+   Example for the included demo robot (the URDF/Xacro is resolved inside the `config` directory of the given MoveIt config package; the action name arguments have defaults in `sim.launch.py`):
 
    ```bash
    ros2 launch bringup sim.launch.py moveit_config_package:=a_00036 urdf_file:=DELTA_4DoF_γ.urdf.xacro
