@@ -133,3 +133,8 @@ joint_limits:
     max_velocity: 9999.0
     has_acceleration_limits: true
     max_acceleration: 10.0
+  tool_joint_gamma:
+    has_velocity_limits: true
+    max_velocity: 9999.0
+    has_acceleration_limits: true
+    max_acceleration: 10.0

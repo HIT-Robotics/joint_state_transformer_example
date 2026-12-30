@@ -15,6 +15,9 @@
     <material name="carbon">
       <color rgba="0.05 0.05 0.05 1.0"/>
     </material>
+    <material name="red">
+      <color rgba="1.0 0.0 0.0 1.0"/>
+    </material>
     <!-- Base link and end effector -->
     <!-- Robot base link without inertia, because it is not in motion -->
     <link name="base_link">
@@ -73,6 +76,13 @@
           <mesh filename="package://descriptions/meshes/A_00036/Flansch.stl" scale="0.001 0.001 0.001"/>
         </geometry>
           <material name="aluminium"/>
+      </visual>
+      <visual>
+        <origin xyz="0.05 0 0"/>
+        <geometry>
+          <box size="0.1 0.01 0.01"/>
+        </geometry>
+        <material name="red"/>
       </visual>
       <inertial>
         <mass value="0.001"/>
@@ -517,6 +527,13 @@
         </geometry>
           <material name="aluminium"/>
       </visual>
+      <visual>
+        <origin xyz="0.05 0 -0.3"/>
+        <geometry>
+          <box size="0.1 0.01 0.01"/>
+        </geometry>
+        <material name="red"/>
+      </visual>
     </link>
     <link name="Chain4_bottom_link">
       <visual>
@@ -571,7 +588,7 @@
       </actuator>
     </transmission>
     <!-- constraints -->
-    <constraint name="Chain4_constraint" type="spherical">
+    <constraint name="Chain4_constraint" type="universal">
       <parent link="Chain4_bottom_link"/>
       <parent_origin rpy="0 0 0" xyz="0 0 0"/>
       <parent_axis xyz="1 0 0"/>
@@ -636,6 +653,5 @@
       <axis xyz="0 0 1"/>
       <parent link="tool0"/>
       <child link="tool_holder"/>
-      <mimic joint="Chain4_1" multiplier="1.0"/>
     </joint>
   </robot>
