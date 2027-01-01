@@ -35,7 +35,6 @@
         <geometry>
           <!--cylinder length="${$(arg radius_ee)/10}" radius="${$(arg radius_ee)/10}"/-->
           <mesh filename="package://descriptions/meshes/A_00036/Werkzeugtraeger.stl" scale="0.001 0.001 0.001"/>
-          <mesh filename="package://descriptions/meshes/A_00036/Flansch.stl" scale="0.001 0.001 0.001"/>
         </geometry>
           <material name="aluminium"/>
       </visual>
