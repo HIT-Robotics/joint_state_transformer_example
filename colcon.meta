@@ -3,10 +3,12 @@
     "pinocchio": {
       "cmake-args": [
         "-DCMAKE_BUILD_TYPE=Release",
-        "-DBUILD_PYTHON_INTERFACE=ON",
-        "-DGENERATE_PYTHON_STUBS=ON",
+        "-DBUILD_PYTHON_INTERFACE=OFF",
+        "-DGENERATE_PYTHON_STUBS=OFF",
         "-DBUILD_TESTING=OFF",
         "-DBUILD_EXAMPLES=OFF",
+        "-DBUILD_BENCHMARK=OFF",
+        "-DPINOCCHIO_BUILD_VISUALIZERS=OFF",
         "-DCMAKE_CXX_FLAGS=-Wno-psabi"
       ]
     }
