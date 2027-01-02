@@ -2,6 +2,7 @@ import logging
 import os
 from lxml import etree
 import xacro
+import yaml
 
 from launch import LaunchDescription
 from launch.actions import (
@@ -65,6 +66,13 @@ def launch_setup(context, *args, **kwargs):
 
     # Generate altered descriptions
     gazebo_desc, robot_name = createDescriptions(ros_desc)
+
+    # Load closed_loop_seed.yaml once (if present) so move_group, rviz2, and joint_state_transformer share the same seed
+    closed_loop_seed_path = os.path.join(config_dir, 'closed_loop_seed.yaml')
+    closed_loop_seed = {}
+    if os.path.isfile(closed_loop_seed_path):
+        with open(closed_loop_seed_path, 'r', encoding='utf-8') as f:
+            closed_loop_seed = yaml.safe_load(f) or {}
 
     # 1. Use MoveItConfigsBuilder to load package configs
     logging.info('bringup: create moveit config')
@@ -172,15 +180,18 @@ def launch_setup(context, *args, **kwargs):
         executable='joint_state_transformer',
         name='joint_state_transformer',
         output='screen',
-        parameters=[{
-            'max_iterations': 100,
-            'tolerance': 1e-5,
-            'input_joint_states_topic': '/actuated_joint_states',
-            'output_joint_states_topic': '/joint_states',
-            'input_action_name': LaunchConfiguration('joint_state_transformer_input_action'),
-            'output_action_name': LaunchConfiguration('joint_state_transformer_output_action'),
-            'use_sim_time': True
-        }]
+        parameters=[
+            closed_loop_seed,
+            {
+                'max_iterations': 10,
+                'tolerance': 1e-5,
+                'input_joint_states_topic': '/actuated_joint_states',
+                'output_joint_states_topic': '/joint_states',
+                'input_action_name': LaunchConfiguration('joint_state_transformer_input_action'),
+                'output_action_name': LaunchConfiguration('joint_state_transformer_output_action'),
+                'use_sim_time': True
+            },
+        ]
     )
 
     # 8. MoveGroup (configured via MoveItConfigsBuilder with injected altered URDF)
@@ -192,6 +203,7 @@ def launch_setup(context, *args, **kwargs):
         output='screen',
         parameters=[
             moveit_config.to_dict(),
+            closed_loop_seed,
             {'use_sim_time': True},
         ],
     )
@@ -207,6 +219,7 @@ def launch_setup(context, *args, **kwargs):
             moveit_config.robot_description_semantic,
             moveit_config.robot_description_kinematics,
             moveit_config.planning_pipelines,
+            closed_loop_seed,
             {'use_sim_time': True},
         ]
     )

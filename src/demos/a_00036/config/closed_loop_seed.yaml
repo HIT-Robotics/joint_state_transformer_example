@@ -1,0 +1,4 @@
+# Branch-selection seed for closed-loop constraint solving (used by
+# closed_loop_kinematics and joint_state_transformer).
+closed_loop_seed:
+  tool_joint_2: -1.0
